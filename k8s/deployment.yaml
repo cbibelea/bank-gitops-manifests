@@ -18,7 +18,7 @@ spec:
       serviceAccountName: bank-app
       containers:
       - name: bank-app
-        image: 497172047407.dkr.ecr.eu-central-1.amazonaws.com/bank-app-source:1a604c4e0545c210e4f503023b11f5ff9c638fac
+        image: 497172047407.dkr.ecr.eu-central-1.amazonaws.com/bank-app-source:da4e6ba1a25017b0cdfcd1203d41f350fbe2ae24
         imagePullPolicy: IfNotPresent
         ports:
         - containerPort: 3000
