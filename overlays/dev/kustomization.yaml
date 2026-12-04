@@ -3,8 +3,9 @@ kind: Kustomization
 
 namespace: default
 
-bases:
+resources:
 - ../../base
+- ../../secrets
 
 replicas:
 - name: bank-app
