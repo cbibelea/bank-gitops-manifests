@@ -14,13 +14,13 @@ The user is learning DevOps and currently prefers to make changes themselves. Gu
 ## Repository implementation
 
 - `argocd-app.yaml` defines application `bank-app` in `argocd`, tracking `main` and `overlays/dev`, targeting `default`, with automated sync, prune and self-heal.
-- `overlays/dev/kustomization.yaml` uses `../../base` and overrides `bank-app` to one replica. `base/kustomization.yaml` renders `deployment.yaml` and `service.yaml`. The separate `k8s/` directory is not the Argo CD source.
+- `overlays/dev/kustomization.yaml` includes `../../base` and `../../secrets` and overrides `bank-app` to one replica. `base/kustomization.yaml` renders `deployment.yaml` and `service.yaml`; `secrets/kustomization.yaml` renders the SecretStore and ExternalSecret. The separate `k8s/` directory is not the Argo CD source.
 - The app workflow updates `base/deployment.yaml`. Check actual Git and cluster state before assuming an image is deployed.
 - Argo CD and External Secrets Operator were installed manually with Helm. Their installations are not yet reliably recreated from declarative platform configuration.
 - `secrets/secretstore.yaml` defines `external-secrets.io/v1` SecretStore `aws-secrets`, region `eu-central-1`, referencing Kubernetes Secret `aws-creds`. The correct v1 fields are `accessKeyIDSecretRef` and `secretAccessKeySecretRef`.
 - `secrets/externalsecret.yaml` defines ExternalSecret `db-password`, fetching `bank-app/database-password` from AWS Secrets Manager every hour into Kubernetes Secret `db-password`, key `password`.
 - The deployment exposes that key as `DB_PASSWORD`. Environment variables in existing pods do not update automatically when a Kubernetes Secret changes: a rollout/restart is needed.
-- The `secrets/` files are committed but are **not included** in the Argo CD overlay: they were applied manually. A clean cluster will not automatically recreate them or the prerequisite IAM credentials.
+- The ESO manifests are included in the Argo CD overlay. They require ESO CRDs and AWS identity to be present; ESO installation and the referenced credentials remain manual and are not recreated by the overlay.
 
 For project-wide status, risks and remaining work consult the user-level `bank-homelab-overview`, `bank-homelab-delivery` and `bank-homelab-operations` skills.
 
