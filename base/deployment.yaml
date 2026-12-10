@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
       - name: bank-app
-        image: 497172047407.dkr.ecr.eu-central-1.amazonaws.com/bank-app-source:074df53fa466211f56ddf9b13f852952bb02fcd3
+        image: 497172047407.dkr.ecr.eu-central-1.amazonaws.com/bank-app-source:ccacaca6a36d93c29ec5df9781c642ee06408b71
         imagePullPolicy: Always
         ports:
         - containerPort: 3000
